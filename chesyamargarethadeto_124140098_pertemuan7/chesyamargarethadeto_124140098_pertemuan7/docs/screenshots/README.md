@@ -1,17 +1,12 @@
 # Screenshot pengujian Pertemuan 7
 
-Letakkan screenshot hasil pengujian di folder ini dengan nama sesuai tabel di
-README.md, misalnya:
+Bukti visual tiap ketentuan modul. Detail lengkap ada di `README.md` root.
 
-- 01_get_products.png
-- 02_post_product.png
-- 03_post_category_not_found.png
-- 04_post_duplicate_sku.png
-- 05_get_detail_404.png
-- 06_put_sku_immutable.png
-- 07_validation_price.png
-- 08_delete_soft_delete.png
-- 09_psql_is_active_false.png
-- 10_category_crud.png
-- 11_cors_preflight.png
-- 12_pytest_passed.png
+| File | Membuktikan |
+|---|---|
+| `01_get_products.png` | GET daftar produk (200) + relasi `category` di respons |
+| `04_post_duplicate_sku.png` | POST SKU duplikat (400, pesan persis) |
+| `06_put_sku_immutable.png` | PUT parsial; `sku` tidak berubah walau dikirim `HACKED` |
+| `09_psql_is_active_false.png` | `psql`: baris masih ada dengan `is_active = f` (soft delete) |
+| `10_category_products.png` | GET produk per kategori (relasi one-to-many via HTTP) |
+| `12_pytest_passed.png` | `pytest` → 15 passed |

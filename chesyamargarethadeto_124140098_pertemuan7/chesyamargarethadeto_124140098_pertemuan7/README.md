@@ -268,22 +268,17 @@ curl http://localhost:6543/api/v1/products
 
 ## 6. Bukti Pengujian
 
-Screenshot ada di [`docs/screenshots/`](docs/screenshots/).
+Screenshot ada di [`docs/screenshots/`](docs/screenshots/). Enam screenshot berikut
+membuktikan seluruh ketentuan modul secara visual.
 
 | No | Screenshot | Membuktikan |
 |---|---|---|
-| 1 | `01_get_products.png` | GET daftar produk (200) + relasi `category` di respons |
-| 2 | `02_post_product.png` | POST produk baru (201) |
-| 3 | `03_post_category_not_found.png` | POST dengan `category_id` palsu (400) |
-| 4 | `04_post_duplicate_sku.png` | POST SKU duplikat (400, pesan persis) |
-| 5 | `05_get_detail_404.png` | GET detail (200) lalu 404 untuk id tidak ada |
-| 6 | `06_put_sku_immutable.png` | PUT parsial; `sku` tidak berubah walau dikirim |
-| 7 | `07_validation_price.png` | Validasi Marshmallow `price=0` (400) |
-| 8 | `08_delete_soft_delete.png` | DELETE (204) + list kosong + detail 404 |
-| 9 | `09_psql_is_active_false.png` | `psql` menunjukkan baris masih ada, `is_active = f` |
-| 10 | `10_category_crud.png` | CRUD kategori + `GET /categories/{id}/products` |
-| 11 | `11_cors_preflight.png` | OPTIONS preflight (200) + header CORS |
-| 12 | `12_pytest_passed.png` | `pytest` → 15 passed |
+| 1 | `01_get_products.png` | GET daftar produk (200) + relasi `category` tersarang di tiap produk (ketentuan model berelasi) |
+| 2 | `04_post_duplicate_sku.png` | POST SKU duplikat (400) dengan pesan persis `Product with this SKU already exists` (aturan bisnis) |
+| 3 | `06_put_sku_immutable.png` | PUT parsial (200): `name`/`price` berubah, `sku` **tetap** walau klien mengirim `sku: "HACKED"` (bukti `unknown = EXCLUDE`) |
+| 4 | `09_psql_is_active_false.png` | `psql` membuktikan baris **masih ada** dengan `is_active = f` setelah DELETE (bukti soft delete) |
+| 5 | `10_category_products.png` | `GET /api/v1/categories/1/products` (200) hanya mengembalikan produk kategori tersebut (bukti relasi one-to-many via HTTP) |
+| 6 | `12_pytest_passed.png` | `pytest` → **15 passed** (unit test model + endpoint) |
 
 ### Hasil test otomatis
 
